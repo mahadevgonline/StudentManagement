@@ -70,6 +70,17 @@ class StudentManager:
         """Return all students sorted by student_id."""
         return sorted(self._students.values(), key=lambda s: s.student_id)
 
+    def search_by_name(self, query: str) -> list[Student]:
+        """Return students whose name contains the query (case-insensitive)."""
+        needle = query.strip().lower()
+        if not needle:
+            return []
+        return [s for s in self.list_students() if needle in s.name.lower()]
+
+    def get_honor_roll(self, min_gpa: float = 3.5) -> list[Student]:
+        """Return students with GPA greater than or equal to min_gpa."""
+        return [s for s in self.list_students() if s.grades and s.gpa >= min_gpa]
+
     def save(self) -> None:
         """Persist student records to JSON storage."""
         self.storage_path.parent.mkdir(parents=True, exist_ok=True)

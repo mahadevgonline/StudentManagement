@@ -39,6 +39,9 @@ def build_parser() -> argparse.ArgumentParser:
     remove_cmd = subparsers.add_parser("remove", help="Remove a student")
     remove_cmd.add_argument("--id", required=True, dest="student_id", help="Student ID")
 
+    search_cmd = subparsers.add_parser("search", help="Search students by name")
+    search_cmd.add_argument("--query", required=True, help="Substring of student name")
+
     return parser
 
 
@@ -77,5 +80,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     elif args.command == "remove":
         removed = manager.remove_student(args.student_id)
         print(f"Removed {removed.student_id}: {removed.name}")
+    elif args.command == "search":
+        matches = manager.search_by_name(args.query)
+        if not matches:
+            print("No matching students found.")
+        else:
+            for s in matches:
+                print(f"{s.student_id} | {s.name} | {s.major} | GPA: {s.gpa:.2f}")
 
     return 0
