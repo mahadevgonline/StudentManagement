@@ -72,6 +72,18 @@ class StudentManagementTests(unittest.TestCase):
         reloaded = StudentManager(self.db_path)
         self.assertEqual(reloaded.get_student("S010").major, "Biology")
 
+    def test_search_and_honor_roll(self) -> None:
+        self.manager.add_student(Student("S020", "Elena Cruz", "elena@example.edu", "CS"))
+        self.manager.add_student(Student("S021", "Frank Wu", "frank@example.edu", "Art"))
+        self.manager.record_grade("S020", "CS201", 3.9)
+        self.manager.record_grade("S021", "ART101", 3.1)
+
+        matches = self.manager.search_by_name("elena")
+        self.assertEqual([s.student_id for s in matches], ["S020"])
+
+        honors = self.manager.get_honor_roll(3.5)
+        self.assertEqual([s.student_id for s in honors], ["S020"])
+
 
 if __name__ == "__main__":
     unittest.main()
