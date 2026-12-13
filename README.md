@@ -25,6 +25,10 @@ Run a quick CLI command:
 
 ```bash
 python main.py --help
+python main.py add --id S001 --name "Alice Johnson" --email "alice@example.edu" --major "CS"
+python main.py grade --id S001 --course CS101 --score 3.9
+python main.py list
+python main.py search --query alice
 ```
 
 Run the unit test suite:
