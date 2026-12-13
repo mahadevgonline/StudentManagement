@@ -84,6 +84,12 @@ class StudentManagementTests(unittest.TestCase):
         honors = self.manager.get_honor_roll(3.5)
         self.assertEqual([s.student_id for s in honors], ["S020"])
 
+    def test_empty_student_id_or_name_raises(self) -> None:
+        with self.assertRaises(ValueError):
+            self.manager.add_student(Student("  ", "Valid Name", "v@example.edu", "CS"))
+        with self.assertRaises(ValueError):
+            self.manager.add_student(Student("S099", "  ", "v@example.edu", "CS"))
+
 
 if __name__ == "__main__":
     unittest.main()

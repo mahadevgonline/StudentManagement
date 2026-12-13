@@ -18,7 +18,11 @@ class StudentManager:
             self.load()
 
     def add_student(self, student: Student) -> Student:
-        """Register a new student; raises ValueError if the ID already exists."""
+        """Register a new student; raises ValueError if invalid or duplicate."""
+        if not student.student_id.strip():
+            raise ValueError("Student ID cannot be empty.")
+        if not student.name.strip():
+            raise ValueError("Student name cannot be empty.")
         if student.student_id in self._students:
             raise ValueError(f"Student ID '{student.student_id}' already exists.")
         self._students[student.student_id] = student
